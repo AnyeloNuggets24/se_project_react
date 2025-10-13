@@ -1,0 +1,29 @@
+.modal__content_type_image {
+  padding: 0;
+  width: 100%;
+  height: 610px;
+}
+
+.modal__caption {
+  width: 100%;
+  padding: 0 32px;
+  font-family: "CabinetGrotesk-Bold", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.modal__weather {
+  width: 100%;
+  padding: 0 32px;
+  font-family: "CabinetGrotesk-Bold", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.modal__image {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}

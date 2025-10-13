@@ -1,0 +1,20 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer__name {
+  padding: 0 0 24px 40px;
+  font-family: "CabinetGrotesk-Medium", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.footer__year {
+  padding: 0 42px 24px 0;
+  font-family: "CabinetGrotesk-Medium", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+}

@@ -1,0 +1,16 @@
+.cards__texts {
+  margin: 40px 0;
+  font-family: "CabinetGrotesk-Bold", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 100%;
+}
+
+.cards__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 21px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
