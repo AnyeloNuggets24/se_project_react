@@ -136,7 +136,7 @@ const defaultClothingItems = [
   {
     _id: 11,
     name: "Shorts",
-    weather: "Hot",
+    weather: "hot",
     link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Shorts.png?etag=d728c496643f610de8d8fea92dd915ba",
   },
   {
@@ -180,4 +180,4 @@ export const coordinates = {
   longitude: -74.431877,
 };
 
-export const APIkey = "9bb9957d5b78b2706f06ab7f96d3f5d7"; // Please add your OpenWeather API key here
+export const aPIkey = "9bb9957d5b78b2706f06ab7f96d3f5d7"; // Please add your OpenWeather API key here

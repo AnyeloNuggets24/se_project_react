@@ -4,14 +4,12 @@ import { weatherOptions, defaultWeatherOption } from "../../utils/constants";
 import "./Weather.css";
 
 function WeatherCard({ weatherData }) {
-  console.log(weatherData);
   const filterOptions = weatherOptions.filter((option) => {
     return (
       option.day === weatherData.isDayTime &&
       option.condition.toLowerCase() === weatherData.condition
     );
   });
-  console.log("Fiiltered", filterOptions);
 
   let weatherOption;
 
@@ -21,8 +19,6 @@ function WeatherCard({ weatherData }) {
   } else {
     weatherOption = filterOptions[0];
   }
-
-
 
   return (
     <section className="weather-card">

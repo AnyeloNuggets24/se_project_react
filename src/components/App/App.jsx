@@ -1,5 +1,9 @@
 import "./App.css";
-import { coordinates, APIkey } from "../../utils/constants";
+import {
+  coordinates,
+  APIkey,
+  defaultClothingItems,
+} from "../../utils/constants";
 import Header from "../Header/Header";
 import Main from "../Main/Main";
 import Footer from "../Footer/Footer";
@@ -7,10 +11,10 @@ import { useEffect, useState } from "react";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 import ItemCard from "../ItemCard/ItemCard";
 import ItemModal from "../ItemModal/ItemModal";
-import { getweather, filterWeatherData } from "../../utils/weatherapi";
+import { getWeather, filterWeatherData } from "../../utils/weatherapi";
 
 function App() {
-  // State to hold weather data
+  // 🧭 State for weather data
   const [weatherData, setWeatherData] = useState({
     type: "",
     temp: { F: 999, C: 999 },
@@ -18,6 +22,9 @@ function App() {
   });
   const [activeModal, setActiveModal] = useState("");
   const [selectedCard, setSelectedCard] = useState({}); // State for the selected card
+
+  // State for clothing items
+  const [clothingItems, setClothingItems] = useState(defaultClothingItems);
 
   // Function to handle card click and open the preview modal
 
@@ -39,7 +46,7 @@ function App() {
   // and the getweather function from weatherapi.js
 
   useEffect(() => {
-    getweather(coordinates, APIkey)
+    getWeather(coordinates, APIkey)
       .then((data) => {
         const filteredData = filterWeatherData(data);
         setWeatherData(filteredData);
@@ -51,9 +58,16 @@ function App() {
     <div className="page">
       <div className="page__content">
         <Header handleAddClick={handleAddClick} weatherData={weatherData} />
-        <Main weatherData={weatherData} handleCardClick={handleCardClick} />
+        <Main
+          weatherData={weatherData}
+          clothingItems={clothingItems}
+          handleCardClick={handleCardClick}
+        />
         <Footer />
       </div>
+
+      {/* 🧥 Add Garment Modal */}
+
       <ModalWithForm
         buttonText="Add garment"
         title="New garment"
