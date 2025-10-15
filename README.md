@@ -1,8 +1,69 @@
 # React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# What To Wear (WTWR)
 
-Currently, two official plugins are available:
+A weather-based clothing recommendation app. WTWR suggests outfits based on the current temperature and weather conditions, and allows users to add and preview garments.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
+
+## Features
+
+-Display current weather with temperature and condition.
+
+- Recommends clothing based on weather type (hot, warm, cold).
+- Users can click on clothing items to preview them in a modal.
+  Users can add new garments with an image and assign a weather type.
+
+## tech Stack
+
+- ** Frontend: ** React (with hooks)
+- ** Build Tool: ** Vite
+- ** API:** OpenWeather API
+- ** Styling: ** CSS Modules / Vanilla Css
+- ** Other Libraries: ** None (Vanilla React + JS)
+
+## Screenshots
+
+![Home page](./src/assets/screenshot/Homepage.png)
+![Add garment modal](./src/assets/screenshot/Newgarment.png)
+![Showing Clothes Image](./src/assets/screenshot/Clothingimg.png)
+
+## Getting Started
+
+## Prerequisites
+
+- Node.js v18+ installed
+- OpenWeather API key ([Get on here] https://home.openweathermap.org/api_keys)
+
+## Installation
+
+1. Clone the repository
+
+```bash
+
+git clone https://github.com/AnyeloNuggets24/se_project_react.git
+
+
+2. Navigate to the project folder:
+cd wtwr.
+
+3. Install dependencies
+npm install
+
+4. Create a .env file and add your OpenWeather API key:
+
+VITE_API_KEY=your_api_key_here
+
+5. Start the development server:
+
+npm run dev
+
+
+6. Open the app in your browser at:
+
+http://localhost:3000
+
+
+## Live Demo
+Check out the live app here: [WTWR Live Demo](https://github.com/AnyeloNuggets24/se_project_react.git)
+```

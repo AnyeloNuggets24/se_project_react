@@ -1,7 +1,7 @@
 import "./App.css";
 import {
   coordinates,
-  APIkey,
+  aPIkey,
   defaultClothingItems,
 } from "../../utils/constants";
 import Header from "../Header/Header";
@@ -46,7 +46,7 @@ function App() {
   // and the getweather function from weatherapi.js
 
   useEffect(() => {
-    getWeather(coordinates, APIkey)
+    getWeather(coordinates, aPIkey)
       .then((data) => {
         const filteredData = filterWeatherData(data);
         setWeatherData(filteredData);
