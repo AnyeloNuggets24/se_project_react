@@ -1,0 +1,19 @@
+.profile {
+  display: flex;
+  flex-direction: row;
+  margin: 47px 0 80px 0;
+  box-sizing: border-box;
+}
+
+.profile-sidebar{
+  margin: 0;
+  padding: 0;
+}
+
+.profile-clothes{
+  display:flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 0 0 93px;
+  padding: 0;
+}

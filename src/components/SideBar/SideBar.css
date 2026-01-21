@@ -1,0 +1,20 @@
+.sidebar__user {
+  position: relative;
+  width: fit-content;
+}
+
+.sidebar__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.sidebar__username {
+  position: absolute;
+  top: 0px;
+  left: 70px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 100%;
+  white-space: nowrap; /* Prevents text from wrapping to the next line */
+}

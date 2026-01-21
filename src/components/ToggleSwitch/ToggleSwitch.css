@@ -1,0 +1,69 @@
+.toggle-switch {
+  width: 56px;
+  height: 28px;
+  border: 2px solid rgba(126, 126, 126, 1);
+  margin: 0 20px 0 auto;
+  border-radius: 20px;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+
+.toggle-switch__checkbox {
+  opacity: 0;
+}
+
+.toggle-switch__circle {
+  width: 28px;
+  height: 28px;
+  background-color: black;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: left 0.3s;
+}
+
+.toggle-switch:hover .toggle-switch__circle {
+  transform: translateX(14px);
+}
+
+.toggle-switch:hover .toggle-switch__text_F {
+  color: gray;
+}
+
+.toggle-switch:hover .toggle-switch__text_C {
+  color: white;
+}
+
+.toggle-switch__text {
+  font-family: "CabinetGrotesk-Bold", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 100%;
+  color: gray;
+  position: absolute;
+  top: 6px;
+  left: 9px;
+}
+
+.toggle-switch__text_C {
+  left: auto;
+  right: 9px;
+}
+
+.toggle-switch__text_F {
+  color: white;
+}
+
+.toggle-switch__checkbox:checked + .toggle-switch__circle {
+  left: 28px;
+  transform: translateX(0);
+}
+
+.toggle-switch__checkbox:checked ~ .toggle-switch__text_F {
+  color: gray;
+}
+.toggle-switch__checkbox:checked ~ .toggle-switch__text_C {
+  color: white;
+}

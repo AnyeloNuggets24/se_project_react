@@ -23,7 +23,19 @@
 }
 
 .modal__image {
-  width: 100%;
+  width: 498px;
+  height: 498px;
   object-fit: cover;
   border-radius: 16px;
 }
+
+.modal__delete-button {
+  color: rgba(255, 77, 0, 1);
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  left: 366px;
+  bottom: 73px;
+}
+

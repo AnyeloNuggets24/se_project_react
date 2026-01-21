@@ -49,11 +49,14 @@
 .modal__content {
   background-color: #ffffff;
   position: relative;
-  padding: 28px 28px 36px;
   max-width: 496px;
   box-sizing: border-box;
   width: 100%;
   border-radius: 20px;
+}
+
+.modal__content-form {
+  padding: 28px 28px 36px;
 }
 
 .modal__form {
