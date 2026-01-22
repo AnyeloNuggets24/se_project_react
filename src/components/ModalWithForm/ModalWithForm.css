@@ -35,11 +35,12 @@
 .modal__close {
   position: absolute;
   padding: 0;
-  top: 20px;
-  right: 28px;
+  top: 22px;
+  right: 30px;
   border: none;
-  height: 20px;
-  width: 20px;
+  height: 16px;
+  width: 16px;
+  background-image: url("../../assets/close-icon.svg");
   background-color: transparent;
   background-repeat: no-repeat;
   background-size: contain;

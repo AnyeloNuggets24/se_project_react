@@ -39,7 +39,6 @@ function App() {
 
     getItems()
       .then((data) => {
-        console.log(data);
         setClothingItems(data.reverse());
       })
       .catch(console.error);
@@ -105,12 +104,6 @@ function App() {
     const handleEscClose = (e) => {
       // define the function inside useEffect not to lose the reference on rerendering
       if (e.key === "Escape") {
-        closeModalActive();
-      }
-    };
-
-    const handleOverlayClose = (e) => {
-      if (e.target.classList.contains("modal")) {
         closeModalActive();
       }
     };

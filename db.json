@@ -89,36 +89,6 @@
       "name": "Sweatshirt",
       "weather": "warm",
       "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Sweatshirt.png?etag=008a9674757bea2e0bdb31242e364be0"
-    },
-    {
-      "_id": 16,
-      "name": "T-Shirt",
-      "weather": "hot",
-      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/T-Shirt.png?etag=44ed1963c44ab19cd2f5011522c5fc09"
-    },
-    {
-      "name": "dcsdv",
-      "weather": "warm",
-      "imageUrl": "https://tse4.mm.bing.net/th/id/OIP.gabnTIrb9_VUBujEuAZp1QHaEK?pid=Api&P=0&h=220",
-      "_id": 18
-    },
-    {
-      "name": "sajxasj",
-      "weather": "cold",
-      "imageUrl": "https://tse4.mm.bing.net/th/id/OIP.gabnTIrb9_VUBujEuAZp1QHaEK?pid=Api&P=0&h=220",
-      "_id": 19
-    },
-    {
-      "name": "sajxasj",
-      "weather": "cold",
-      "imageUrl": "https://tse4.mm.bing.net/th/id/OIP.gabnTIrb9_VUBujEuAZp1QHaEK?pid=Api&P=0&h=220",
-      "_id": 20
-    },
-    {
-      "name": "sajxasj",
-      "weather": "cold",
-      "imageUrl": "https://tse4.mm.bing.net/th/id/OIP.gabnTIrb9_VUBujEuAZp1QHaEK?pid=Api&P=0&h=220",
-      "_id": 21
     }
   ],
   "posts": [

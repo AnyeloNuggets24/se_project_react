@@ -14,7 +14,7 @@ function ModalWithForm({
       <div className="modal__content modal__content-form ">
         <h2 className="modal__title">{title}</h2>
         <button className="modal__close" type="button" onClick={onClose}>
-          <img src={closeIcon} alt="Close icon" />
+          {/* <img src={closeIcon} alt="Close icon" /> */}
         </button>
 
         <form className="modal__form" onSubmit={onSubmit}>

@@ -67,3 +67,8 @@ http://localhost:3000
 ## Live Demo
 Check out the live app here: [WTWR Live Demo](https://github.com/AnyeloNuggets24/se_project_react.git)
 ```
+
+## Project Pitch Video
+
+Check out [this video](https://drive.google.com/file/d/1oG7YQ2CpdkZa6elf03v9t5FbiTGfPD4s/view?usp=drive_link), where I describe my
+project and some challenges I faced while building it.

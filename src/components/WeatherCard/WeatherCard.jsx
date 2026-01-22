@@ -7,7 +7,6 @@ import "./Weather.css";
 
 function WeatherCard({ weatherData }) {
   const { currentTemperatureUnit } = useContext(CurrentTemperatureUnitContext);
-  console.log(weatherData.condition);
 
   // const filterOptions = weatherOptions.filter((option) => {
   //   return (
@@ -25,8 +24,6 @@ function WeatherCard({ weatherData }) {
   });
 
   let weatherOption;
-
-  console.log(filterOptions);
 
   if (filterOptions.length === 0) {
     weatherOption =

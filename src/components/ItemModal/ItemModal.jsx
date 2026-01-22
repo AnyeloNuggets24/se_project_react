@@ -6,9 +6,11 @@ function ItemModal({ activeModal, onClose, card, onDelete }) {
   return (
     <div className={`modal ${activeModal === "preview" ? "modal_opened" : ""}`}>
       <div className="modal__content modal__content_type_image">
-        <button className="modal__close" type="button" onClick={onClose}>
-          <img src={closeIcon} alt="Close icon" />
-        </button>
+        <button
+          className="modal__close-btn_type_preview"
+          type="button"
+          onClick={onClose}
+        ></button>
 
         <img src={card.imageUrl} alt={card.name} className="modal__image " />
         <div className="modal__footer">
