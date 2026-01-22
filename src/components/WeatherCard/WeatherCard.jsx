@@ -2,7 +2,7 @@
 // import cloudy from "../../assets/cloudy.png";
 import { useContext } from "react";
 import { weatherOptions, defaultWeatherOption } from "../../utils/constants";
-import CurrentTemperatureUnitContext from "../contexts/CurrentTemperatureUnit";
+import CurrentTemperatureUnitContext from "../../contexts/CurrentTemperatureUnit";
 import "./Weather.css";
 
 function WeatherCard({ weatherData }) {
