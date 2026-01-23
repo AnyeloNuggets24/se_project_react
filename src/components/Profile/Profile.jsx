@@ -2,7 +2,11 @@ import SideBar from "../SideBar/SideBar";
 import ClothesSection from "../ClothesSection/ClothesSection";
 import "./Profile.css";
 
-export default function Profile({ handleCardClick, clothingItems }) {
+export default function Profile({
+  handleCardClick,
+  clothingItems,
+  handleAddClick,
+}) {
   return (
     <div className="profile">
       <section className="profil-sidebar">
@@ -12,6 +16,7 @@ export default function Profile({ handleCardClick, clothingItems }) {
         <ClothesSection
           handleCardClick={handleCardClick}
           clothingItems={clothingItems}
+          handleAddClick={handleAddClick}
         />
       </section>
     </div>
