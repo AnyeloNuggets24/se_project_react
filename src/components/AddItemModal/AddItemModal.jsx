@@ -1,4 +1,4 @@
-import { useForm } from "../../hooks/useform";
+import { useForm } from "../../hooks/useForm";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 
 const AddItemModal = ({ isOpen, onAddItem, onCloseModal }) => {
@@ -33,7 +33,7 @@ const AddItemModal = ({ isOpen, onAddItem, onCloseModal }) => {
           value={values.name}
           onChange={handleChange}
           placeholder="Name"
-          autoComplete="off" // to prvent autofill warning in console
+          autoComplete="off"
           required
         />
       </label>
@@ -48,7 +48,7 @@ const AddItemModal = ({ isOpen, onAddItem, onCloseModal }) => {
           value={values.imageUrl}
           onChange={handleChange}
           placeholder="Image URL"
-          autoComplete="off" // to prvent autofill warning in console
+          autoComplete="off"
           required
         />
       </label>
@@ -64,7 +64,7 @@ const AddItemModal = ({ isOpen, onAddItem, onCloseModal }) => {
             value="hot"
             checked={values.weatherType === "hot"}
             onChange={handleChange}
-            autoComplete="off" // to prvent autofill warning in console
+            autoComplete="off"
           />
           <label className="modal__label_radio" htmlFor="hot">
             Hot
@@ -80,7 +80,7 @@ const AddItemModal = ({ isOpen, onAddItem, onCloseModal }) => {
             value="warm"
             checked={values.weatherType === "warm"}
             onChange={handleChange}
-            autoComplete="off" // to prvent autofill warning in console
+            autoComplete="off"
           />
           <label className="modal__label_radio" htmlFor="warm">
             Warm
@@ -96,7 +96,7 @@ const AddItemModal = ({ isOpen, onAddItem, onCloseModal }) => {
             value="cold"
             checked={values.weatherType === "cold"}
             onChange={handleChange}
-            autoComplete="off" // to prvent autofill warning in console
+            autoComplete="off"
           />
           <label className="modal__label_radio" htmlFor="cold">
             Cold

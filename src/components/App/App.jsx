@@ -1,5 +1,5 @@
 import "./App.css";
-import { coordinates, aPIkey } from "../../utils/constants";
+import { coordinates, apiKey } from "../../utils/constants";
 import Header from "../Header/Header";
 import { Routes, Route } from "react-router-dom";
 import Profile from "../Profile/Profile";
@@ -27,7 +27,7 @@ function App() {
 
   useEffect(() => {
     setIsWeatherDataLoaded(false);
-    getWeather(coordinates, aPIkey)
+    getWeather(coordinates, apiKey)
       .then((data) => {
         const filteredData = filterWeatherData(data);
         setWeatherData(filteredData);
@@ -153,15 +153,6 @@ function App() {
           <Footer />
         </div>
 
-        {/* 🧥 Add Garment Modal */}
-
-        {/* <ModalWithForm
-          buttonText="Add garment"
-          title="New garment"
-          activeModal={activeModal}
-          isOpen={activeModal === "addGarment"}
-          onClose={closeModalActive}
-        > */}
         <AddItemModal
           isOpen={activeModal === "addGarment"}
           onCloseModal={closeModalActive}

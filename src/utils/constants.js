@@ -42,12 +42,12 @@ export const weatherOptions = [
   {
     day: true,
     condition: "Thunderstorm",
-    url: new URL("../assets/day/thunderstorm.png", import.meta.url).href,
+    url: new URL("../assets/day/thunder.png", import.meta.url).href,
   },
   {
     day: false,
     condition: "Thunderstorm",
-    url: new URL("../assets/night/thunderstorm.png", import.meta.url).href,
+    url: new URL("../assets/night/thunder.png", import.meta.url).href,
   },
   {
     day: true,
@@ -180,4 +180,4 @@ export const coordinates = {
   longitude: -74.431877,
 };
 
-export const aPIkey = "9bb9957d5b78b2706f06ab7f96d3f5d7"; // Please add your OpenWeather API key here
+export const apiKey = "9bb9957d5b78b2706f06ab7f96d3f5d7"; // Please add your OpenWeather API key here
