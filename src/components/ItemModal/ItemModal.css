@@ -30,6 +30,7 @@
 }
 
 .modal__delete-button {
+  background: none;
   color: rgba(255, 77, 0, 1);
   border: none;
   font-size: 16px;
