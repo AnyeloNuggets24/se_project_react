@@ -4,9 +4,13 @@ import Header from "../Header/Header";
 import { Routes, Route } from "react-router-dom";
 import Profile from "../Profile/Profile";
 import Main from "../Main/Main";
+import LoginModal from "../LoginModal/LoginModal";
+import RegisterModal from "../RegisterModal/RegisterModal";
+import ProtectedRoute from "../ProtectedRoute/ProtectedRoute";
+
+import { checkToken, signin, signup } from "../../utils/auth";
 import Footer from "../Footer/Footer";
 import { useEffect, useState } from "react";
-import ItemCard from "../ItemCard/ItemCard";
 import ItemModal from "../ItemModal/ItemModal";
 import { getWeather, filterWeatherData } from "../../utils/weatherapi";
 import CurrentTemperatureUnitContext from "../../contexts/CurrentTemperatureUnit";
@@ -86,7 +90,7 @@ function App() {
     deleteItem(_id)
       .then(() => {
         setClothingItems((prevItems) =>
-          prevItems.filter((item) => item._id !== _id)
+          prevItems.filter((item) => item._id !== _id),
         );
 
         setActiveModal("");
@@ -114,11 +118,47 @@ function App() {
       // don't forget to add a clean up function for removing the listener
       document.removeEventListener("keydown", handleEscClose);
     };
-  }, [activeModal]); // watch activeModal here
+  }, [activeModal]);
 
-  // Fetch weather data when the component mounts
-  // Using the coordinates and API key from constants.js
-  // and the getweather function from weatherapi.js
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
+
+  const handleLogin = ({ email, password }) => {
+    return signin({ email, password })
+      .then((res) => {
+        if (!res.token) throw new Error("No token returned");
+        localStorage.setItem("jwt", res.token);
+        return checkToken(res.token);
+      })
+      .then((user) => {
+        setIsLoggedIn(true);
+        setCurrentUser(user);
+        closeModalActive();
+      })
+      .catch(console.error);
+  };
+
+  const handleRegister = ({ name, avatar, email, password }) => {
+    return signup({ name, avatar, email, password })
+      .then(() => handleLogin({ email, password }))
+      .catch(console.error);
+  };
+
+  useEffect(() => {
+    const token = localStorage.getItem("jwt");
+    if (!token) return;
+
+    checkToken(token)
+      .then((user) => {
+        setIsLoggedIn(true);
+        setCurrentUser(user);
+      })
+      .catch(() => {
+        localStorage.removeItem("jwt");
+        setIsLoggedIn(false);
+        setCurrentUser(null);
+      });
+  }, []);
 
   return (
     <CurrentTemperatureUnitContext.Provider
@@ -126,7 +166,12 @@ function App() {
     >
       <div className="page">
         <div className="page__content">
-          <Header handleAddClick={handleAddClick} weatherData={weatherData} />
+          <Header
+            handleAddClick={handleAddClick}
+            weatherData={weatherData}
+            isLoggedIn={isLoggedIn}
+            currentUser={currentUser}
+          />
           <Routes>
             <Route
               path="/"
@@ -142,11 +187,13 @@ function App() {
             <Route
               path="/profile"
               element={
-                <Profile
-                  handleCardClick={handleCardClick}
-                  handleAddClick={handleAddClick}
-                  clothingItems={clothingItems}
-                />
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <Profile
+                    handleCardClick={handleCardClick}
+                    handleAddClick={handleAddClick}
+                    clothingItems={clothingItems}
+                  />
+                </ProtectedRoute>
               }
             />
           </Routes>
@@ -233,6 +280,17 @@ function App() {
           card={selectedCard}
           onClose={closeModalActive}
           onDelete={handleDeleteItem}
+        />
+
+        <LoginModal
+          isOpen={activeModal === "login"}
+          onClose={closeModalActive}
+          onLogin={handleLogin}
+        />
+        <RegisterModal
+          isOpen={activeModal === "register"}
+          onClose={closeModalActive}
+          onRegister={handleRegister}
         />
       </div>
     </CurrentTemperatureUnitContext.Provider>

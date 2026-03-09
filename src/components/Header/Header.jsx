@@ -4,7 +4,7 @@ import { NavLink } from "react-router-dom";
 import avatar from "../../assets/avatar.png";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
 
-function Header({ handleAddClick, weatherData }) {
+function Header({ handleAddClick, weatherData, isLoggedIn, currentUser }) {
   const currentDate = new Date().toLocaleString("default", {
     month: "long",
     day: "numeric",

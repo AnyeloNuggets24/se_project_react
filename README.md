@@ -39,7 +39,7 @@ A weather-based clothing recommendation app. WTWR suggests outfits based on the 
 
 1. Clone the repository
 
-```bash
+````bash
 
 git clone https://github.com/AnyeloNuggets24/se_project_react.git
 
@@ -50,25 +50,29 @@ cd wtwr.
 3. Install dependencies
 npm install
 
-4. Create a .env file and add your OpenWeather API key:
+4. Create a `.env` file and add your OpenWeather API key plus the backend URL (defaults to `http://localhost:3001`):
 
+```env
 VITE_API_KEY=your_api_key_here
+VITE_API_URL=http://localhost:3001   # change if backend uses a different port or host
+````
 
 5. Start the development server:
 
 npm run dev
 
-
 6. Open the app in your browser at:
 
 http://localhost:3000
 
-
 ## Live Demo
+
 Check out the live app here: [WTWR Live Demo](https://github.com/AnyeloNuggets24/se_project_react.git)
+
 ```
 
 ## Project Pitch Video
 
 Check out [this video](https://drive.google.com/file/d/1oG7YQ2CpdkZa6elf03v9t5FbiTGfPD4s/view?usp=drive_link), where I describe my
 project and some challenges I faced while building it.
+```
