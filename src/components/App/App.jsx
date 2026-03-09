@@ -14,6 +14,7 @@ import { useEffect, useState } from "react";
 import ItemModal from "../ItemModal/ItemModal";
 import { getWeather, filterWeatherData } from "../../utils/weatherapi";
 import CurrentTemperatureUnitContext from "../../contexts/CurrentTemperatureUnit";
+import CurrentUserContext from "../../contexts/CurrentUserContext";
 import AddItemModal from "../AddItemModal/AddItemModal";
 import { getItems, addItem, deleteItem } from "../../utils/api";
 
@@ -161,139 +162,143 @@ function App() {
   }, []);
 
   return (
-    <CurrentTemperatureUnitContext.Provider
-      value={{ currentTemperatureUnit, handleToggleSwitchChange }}
-    >
+    <CurrentUserContext.Provider value={currentUser}>
       <div className="page">
-        <div className="page__content">
-          <Header
-            handleAddClick={handleAddClick}
-            weatherData={weatherData}
-            isLoggedIn={isLoggedIn}
-            currentUser={currentUser}
-          />
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <Main
-                  weatherData={weatherData}
-                  clothingItems={clothingItems}
-                  handleCardClick={handleCardClick}
-                  isWeatherDataLoaded={isWeatherDataLoaded}
-                />
-              }
-            />
-            <Route
-              path="/profile"
-              element={
-                <ProtectedRoute isLoggedIn={isLoggedIn}>
-                  <Profile
-                    handleCardClick={handleCardClick}
-                    handleAddClick={handleAddClick}
-                    clothingItems={clothingItems}
-                  />
-                </ProtectedRoute>
-              }
-            />
-          </Routes>
-
-          <Footer />
-        </div>
-
-        <AddItemModal
-          isOpen={activeModal === "addGarment"}
-          onCloseModal={closeModalActive}
-          onAddItem={onAddItem}
+        <CurrentTemperatureUnitContext.Provider
+          value={{ currentTemperatureUnit, handleToggleSwitchChange }}
         >
-          <label htmlFor="name" className="modal__label">
-            Name{" "}
-            <input
-              type="text"
-              className="modal__input"
-              id="name"
-              placeholder="Name"
-              autoComplete="off" // to prvent autofill warning in console
-              required
+          <div className="page__content">
+            <Header
+              handleAddClick={handleAddClick}
+              weatherData={weatherData}
+              isLoggedIn={isLoggedIn}
+              currentUser={currentUser}
             />
-          </label>
-
-          <label htmlFor="imageUrl" className="modal__label">
-            Image{" "}
-            <input
-              type="url"
-              className="modal__input"
-              id="imageUrl"
-              placeholder="Image URL"
-              autoComplete="off" // to prvent autofill warning in console
-              required
-            />
-          </label>
-
-          <fieldset className="modal__fieldset">
-            <legend className="modal__legend">Select the weather type:</legend>
-            <div>
-              <input
-                className="modal__radio-buttons"
-                type="radio"
-                id="hot"
-                name="weatherType"
-                value="hot"
-                autoComplete="off" // to prvent autofill warning in console
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <Main
+                    weatherData={weatherData}
+                    clothingItems={clothingItems}
+                    handleCardClick={handleCardClick}
+                    isWeatherDataLoaded={isWeatherDataLoaded}
+                  />
+                }
               />
-              <label className="modal__label_radio" htmlFor="hot">
-                Hot
-              </label>
-            </div>
-
-            <div>
-              <input
-                className="modal__radio-buttons"
-                type="radio"
-                id="warm"
-                name="weatherType"
-                value="warm"
-                autoComplete="off" // to prvent autofill warning in console
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute isLoggedIn={isLoggedIn}>
+                    <Profile
+                      handleCardClick={handleCardClick}
+                      handleAddClick={handleAddClick}
+                      clothingItems={clothingItems}
+                    />
+                  </ProtectedRoute>
+                }
               />
-              <label className="modal__label_radio" htmlFor="warm">
-                Warm
-              </label>
-            </div>
+            </Routes>
 
-            <div>
+            <Footer />
+          </div>
+
+          <AddItemModal
+            isOpen={activeModal === "addGarment"}
+            onCloseModal={closeModalActive}
+            onAddItem={onAddItem}
+          >
+            <label htmlFor="name" className="modal__label">
+              Name{" "}
               <input
-                className="modal__radio-buttons"
-                type="radio"
-                id="cold"
-                name="weatherType"
-                value="cold"
+                type="text"
+                className="modal__input"
+                id="name"
+                placeholder="Name"
                 autoComplete="off" // to prvent autofill warning in console
+                required
               />
-              <label className="modal__label_radio" htmlFor="cold">
-                Cold
-              </label>
-            </div>
-          </fieldset>
-        </AddItemModal>
-        <ItemModal
-          activeModal={activeModal}
-          card={selectedCard}
-          onClose={closeModalActive}
-          onDelete={handleDeleteItem}
-        />
+            </label>
 
-        <LoginModal
-          isOpen={activeModal === "login"}
-          onClose={closeModalActive}
-          onLogin={handleLogin}
-        />
-        <RegisterModal
-          isOpen={activeModal === "register"}
-          onClose={closeModalActive}
-          onRegister={handleRegister}
-        />
+            <label htmlFor="imageUrl" className="modal__label">
+              Image{" "}
+              <input
+                type="url"
+                className="modal__input"
+                id="imageUrl"
+                placeholder="Image URL"
+                autoComplete="off" // to prvent autofill warning in console
+                required
+              />
+            </label>
+
+            <fieldset className="modal__fieldset">
+              <legend className="modal__legend">
+                Select the weather type:
+              </legend>
+              <div>
+                <input
+                  className="modal__radio-buttons"
+                  type="radio"
+                  id="hot"
+                  name="weatherType"
+                  value="hot"
+                  autoComplete="off" // to prvent autofill warning in console
+                />
+                <label className="modal__label_radio" htmlFor="hot">
+                  Hot
+                </label>
+              </div>
+
+              <div>
+                <input
+                  className="modal__radio-buttons"
+                  type="radio"
+                  id="warm"
+                  name="weatherType"
+                  value="warm"
+                  autoComplete="off" // to prvent autofill warning in console
+                />
+                <label className="modal__label_radio" htmlFor="warm">
+                  Warm
+                </label>
+              </div>
+
+              <div>
+                <input
+                  className="modal__radio-buttons"
+                  type="radio"
+                  id="cold"
+                  name="weatherType"
+                  value="cold"
+                  autoComplete="off" // to prvent autofill warning in console
+                />
+                <label className="modal__label_radio" htmlFor="cold">
+                  Cold
+                </label>
+              </div>
+            </fieldset>
+          </AddItemModal>
+          <ItemModal
+            activeModal={activeModal}
+            card={selectedCard}
+            onClose={closeModalActive}
+            onDelete={handleDeleteItem}
+          />
+
+          <LoginModal
+            isOpen={activeModal === "login"}
+            onClose={closeModalActive}
+            onLogin={handleLogin}
+          />
+          <RegisterModal
+            isOpen={activeModal === "register"}
+            onClose={closeModalActive}
+            onRegister={handleRegister}
+          />
+        </CurrentTemperatureUnitContext.Provider>
       </div>
-    </CurrentTemperatureUnitContext.Provider>
+    </CurrentUserContext.Provider>
   );
 }
 
