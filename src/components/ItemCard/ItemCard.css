@@ -14,7 +14,6 @@
 .card__name {
   position: absolute;
   top: 15px;
-  left: 126px;
   margin: 0;
   font-family: "CabinetGrotesk-Bold", sans-serif;
   font-weight: 700;
@@ -31,4 +30,26 @@
   object-fit: cover;
   border-radius: 20px;
   cursor: pointer;
+}
+
+.card__like-button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  border: none;
+  background: none;
+  padding: 0;
+  color: #00000099;
+  cursor: pointer;
+  line-height: 1;
+  font-size: 22px;
+  left: 143px;
+}
+
+.card__like-button::before {
+  content: "\2665";
+}
+
+.card__like-button_liked {
+  color: #000000;
 }

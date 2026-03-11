@@ -1,6 +1,15 @@
 .sidebar__user {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   width: fit-content;
+}
+
+.sidebar__identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
 .sidebar__avatar {
@@ -10,11 +19,26 @@
 }
 
 .sidebar__username {
-  position: absolute;
-  top: 0px;
-  left: 70px;
+  margin: 0;
   font-size: 20px;
   font-weight: 700;
   line-height: 100%;
-  white-space: nowrap; /* Prevents text from wrapping to the next line */
+  white-space: nowrap;
+}
+
+.sidebar__edit-button,
+.sidebar__signout-button {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 100%;
+  cursor: pointer;
+  max-width: 171px;
+  height: 25px;
+}
+
+.sidebar__signout-button {
+  margin-top: 8px;
 }

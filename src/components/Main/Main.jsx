@@ -8,9 +8,15 @@ function Main({
   weatherData,
   handleCardClick,
   clothingItems,
+  onCardLike,
   isWeatherDataLoaded,
 }) {
   const { currentTemperatureUnit } = useContext(CurrentTemperatureUnitContext);
+  const weatherMatchedItems = clothingItems.filter(
+    (item) => item.weather === weatherData.type,
+  );
+  const visibleItems =
+    weatherMatchedItems.length > 0 ? weatherMatchedItems : clothingItems;
 
   if (!isWeatherDataLoaded) {
     return (
@@ -30,19 +36,16 @@ function Main({
           {currentTemperatureUnit} / You may want to wear:
         </p>
         <ul className="cards__list">
-          {clothingItems
-            .filter((item) => {
-              return item.weather === weatherData.type;
-            })
-            .map((item) => {
-              return (
-                <ItemCard
-                  key={item._id}
-                  item={item}
-                  onCardClick={handleCardClick}
-                />
-              );
-            })}
+          {visibleItems.map((item) => {
+            return (
+              <ItemCard
+                key={item._id}
+                item={item}
+                onCardClick={handleCardClick}
+                onCardLike={onCardLike}
+              />
+            );
+          })}
         </ul>
       </section>
     </main>

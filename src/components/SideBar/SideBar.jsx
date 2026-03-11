@@ -1,12 +1,25 @@
 import "./SideBar.css";
-import avatar from "../../assets/avatar.png";
+import { useContext } from "react";
+import CurrentUserContext from "../../contexts/CurrentUserContext";
 
-export default function SideBar() {
+export default function SideBar({ editProfileClick, handleSignout }) {
+  const currentUser = useContext(CurrentUserContext);
+
+  const { name, avatar } = currentUser || {};
   return (
     <aside className="sidebar">
       <div className="sidebar__user">
-        <img src={avatar} alt="User avatar" className="sidebar__avatar" />
-        <p className="sidebar__username">Terrence Tegegne</p>
+        <div className="sidebar__identity">
+          <img src={avatar} alt={name} className="sidebar__avatar" />
+          <p className="sidebar__username">{name}</p>
+        </div>
+
+        <button className="sidebar__edit-button" onClick={editProfileClick}>
+          Change profile
+        </button>
+        <button className="sidebar__signout-button" onClick={handleSignout}>
+          Log Out
+        </button>
       </div>
     </aside>
   );

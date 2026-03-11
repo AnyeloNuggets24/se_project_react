@@ -3,6 +3,7 @@ import { coordinates, apiKey } from "../../utils/constants";
 import Header from "../Header/Header";
 import { Routes, Route } from "react-router-dom";
 import Profile from "../Profile/Profile";
+import EditProfileModal from "../EditProfileModal/EditProfileModal";
 import Main from "../Main/Main";
 import LoginModal from "../LoginModal/LoginModal";
 import RegisterModal from "../RegisterModal/RegisterModal";
@@ -16,7 +17,14 @@ import { getWeather, filterWeatherData } from "../../utils/weatherapi";
 import CurrentTemperatureUnitContext from "../../contexts/CurrentTemperatureUnit";
 import CurrentUserContext from "../../contexts/CurrentUserContext";
 import AddItemModal from "../AddItemModal/AddItemModal";
-import { getItems, addItem, deleteItem } from "../../utils/api";
+import {
+  getItems,
+  addItem,
+  deleteItem,
+  addCardLike,
+  removeCardLike,
+  updateProfile,
+} from "../../utils/api";
 
 function App() {
   // 🧭 State for weather data
@@ -70,6 +78,10 @@ function App() {
 
   const handleAddClick = () => {
     setActiveModal("addGarment");
+  };
+
+  const handleEditProfileClick = () => {
+    setActiveModal("editProfile");
   };
 
   const onAddItem = (inputValues) => {
@@ -136,7 +148,17 @@ function App() {
         setCurrentUser(user);
         closeModalActive();
       })
-      .catch(console.error);
+      .catch((err) => {
+        console.error(err);
+        throw err;
+      });
+  };
+
+  const handleSignout = () => {
+    localStorage.removeItem("jwt");
+    setIsLoggedIn(false);
+    setCurrentUser(null);
+    setActiveModal("");
   };
 
   const handleRegister = ({ name, avatar, email, password }) => {
@@ -161,6 +183,27 @@ function App() {
       });
   }, []);
 
+  const handleEditProfile = ({ name, avatar }) => {
+    updateProfile({ name, avatar })
+      .then((updatedUser) => {
+        setCurrentUser(updatedUser);
+        closeModalActive();
+      })
+      .catch(console.error);
+  };
+
+  const handleCardLike = ({ cardId, isLiked }) => {
+    const request = isLiked ? removeCardLike(cardId) : addCardLike(cardId);
+
+    request
+      .then((updatedCard) => {
+        setClothingItems((items) =>
+          items.map((item) => (item._id === cardId ? updatedCard : item)),
+        );
+      })
+      .catch(console.error);
+  };
+
   return (
     <CurrentUserContext.Provider value={currentUser}>
       <div className="page">
@@ -170,6 +213,8 @@ function App() {
           <div className="page__content">
             <Header
               handleAddClick={handleAddClick}
+              handleRegister={() => setActiveModal("register")}
+              handleLogin={() => setActiveModal("login")}
               weatherData={weatherData}
               isLoggedIn={isLoggedIn}
               currentUser={currentUser}
@@ -182,6 +227,7 @@ function App() {
                     weatherData={weatherData}
                     clothingItems={clothingItems}
                     handleCardClick={handleCardClick}
+                    onCardLike={handleCardLike}
                     isWeatherDataLoaded={isWeatherDataLoaded}
                   />
                 }
@@ -194,6 +240,10 @@ function App() {
                       handleCardClick={handleCardClick}
                       handleAddClick={handleAddClick}
                       clothingItems={clothingItems}
+                      onCardLike={handleCardLike}
+                      handleEditProfile={handleEditProfile}
+                      handleEditProfileClick={handleEditProfileClick}
+                      handleSignout={handleSignout}
                     />
                   </ProtectedRoute>
                 }
@@ -279,6 +329,7 @@ function App() {
               </div>
             </fieldset>
           </AddItemModal>
+
           <ItemModal
             activeModal={activeModal}
             card={selectedCard}
@@ -286,15 +337,23 @@ function App() {
             onDelete={handleDeleteItem}
           />
 
+          <EditProfileModal
+            isOpen={activeModal === "editProfile"}
+            onEditProfile={handleEditProfile}
+            onCloseModal={closeModalActive}
+          />
+
           <LoginModal
             isOpen={activeModal === "login"}
             onClose={closeModalActive}
             onLogin={handleLogin}
+            onSignUpClick={() => setActiveModal("register")}
           />
           <RegisterModal
             isOpen={activeModal === "register"}
             onClose={closeModalActive}
             onRegister={handleRegister}
+            onLogInClick={() => setActiveModal("login")}
           />
         </CurrentTemperatureUnitContext.Provider>
       </div>

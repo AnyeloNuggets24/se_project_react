@@ -9,29 +9,56 @@
 // The original file accidentally contained backend setup which belongs in the
 // Express project; remove that code here to avoid bundling it with the client.
 
-export const baseUrl =
-  import.meta.env.VITE_API_URL || "http://localhost:3001";
+export const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:3001";
 
-const headers = {
-  "Content-Type": "application/json",
+const getAuthHeaders = () => {
+  const token = localStorage.getItem("jwt");
+
+  return token ? { authorization: `Bearer ${token}` } : {};
 };
+
+const getJsonHeaders = () => ({
+  "Content-Type": "application/json",
+  ...getAuthHeaders(),
+});
 
 export const handleResponse = (res) => {
   return res.ok ? res.json() : Promise.reject(`Error: ${res.status}`);
 };
 
 export const getItems = () =>
-  fetch(`${baseUrl}/items`, { headers }).then(handleResponse);
+  fetch(`${baseUrl}/items`, {
+    headers: getAuthHeaders(),
+  }).then(handleResponse);
 
 export const addItem = ({ name, weather, imageUrl }) =>
   fetch(`${baseUrl}/items`, {
     method: "POST",
-    headers,
+    headers: getJsonHeaders(),
     body: JSON.stringify({ name, weather, imageUrl }),
   }).then(handleResponse);
 
 export const deleteItem = (_id) =>
   fetch(`${baseUrl}/items/${_id}`, {
     method: "DELETE",
-    headers,
+    headers: getAuthHeaders(),
+  }).then(handleResponse);
+
+export const addCardLike = (cardId) =>
+  fetch(`${baseUrl}/items/${cardId}/likes`, {
+    method: "PUT",
+    headers: getAuthHeaders(),
+  }).then(handleResponse);
+
+export const removeCardLike = (cardId) =>
+  fetch(`${baseUrl}/items/${cardId}/likes`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  }).then(handleResponse);
+
+export const updateProfile = ({ name, avatar }) =>
+  fetch(`${baseUrl}/users/me`, {
+    method: "PATCH",
+    headers: getJsonHeaders(),
+    body: JSON.stringify({ name, avatar }),
   }).then(handleResponse);
