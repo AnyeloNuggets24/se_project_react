@@ -22,8 +22,12 @@ const getJsonHeaders = () => ({
   ...getAuthHeaders(),
 });
 
-export const handleResponse = (res) => {
-  return res.ok ? res.json() : Promise.reject(`Error: ${res.status}`);
+const handleResponse = async (res) => {
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    return Promise.reject(data.message || `Error: ${res.status}`);
+  }
+  return data;
 };
 
 export const getItems = () =>

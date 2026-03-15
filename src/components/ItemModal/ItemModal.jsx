@@ -1,5 +1,4 @@
 import "./ItemModal.css";
-import closeIcon from "../../assets/close-icon.svg";
 import { useContext } from "react";
 import CurrentUserContext from "../../contexts/CurrentUserContext";
 

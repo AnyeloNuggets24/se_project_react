@@ -84,7 +84,7 @@ function App() {
     setActiveModal("editProfile");
   };
 
-  const onAddItem = (inputValues) => {
+  const onAddItem = (inputValues, resetForm) => {
     const newCardData = {
       name: inputValues.name,
       imageUrl: inputValues.imageUrl,
@@ -95,6 +95,7 @@ function App() {
       .then((addedItem) => {
         setClothingItems((prevItems) => [addedItem, ...prevItems]);
         closeModalActive();
+        resetForm();
       })
       .catch(console.error);
   };
@@ -217,7 +218,6 @@ function App() {
               handleLogin={() => setActiveModal("login")}
               weatherData={weatherData}
               isLoggedIn={isLoggedIn}
-              currentUser={currentUser}
             />
             <Routes>
               <Route
@@ -257,78 +257,8 @@ function App() {
             isOpen={activeModal === "addGarment"}
             onCloseModal={closeModalActive}
             onAddItem={onAddItem}
-          >
-            <label htmlFor="name" className="modal__label">
-              Name{" "}
-              <input
-                type="text"
-                className="modal__input"
-                id="name"
-                placeholder="Name"
-                autoComplete="off" // to prvent autofill warning in console
-                required
-              />
-            </label>
+         />
 
-            <label htmlFor="imageUrl" className="modal__label">
-              Image{" "}
-              <input
-                type="url"
-                className="modal__input"
-                id="imageUrl"
-                placeholder="Image URL"
-                autoComplete="off" // to prvent autofill warning in console
-                required
-              />
-            </label>
-
-            <fieldset className="modal__fieldset">
-              <legend className="modal__legend">
-                Select the weather type:
-              </legend>
-              <div>
-                <input
-                  className="modal__radio-buttons"
-                  type="radio"
-                  id="hot"
-                  name="weatherType"
-                  value="hot"
-                  autoComplete="off" // to prvent autofill warning in console
-                />
-                <label className="modal__label_radio" htmlFor="hot">
-                  Hot
-                </label>
-              </div>
-
-              <div>
-                <input
-                  className="modal__radio-buttons"
-                  type="radio"
-                  id="warm"
-                  name="weatherType"
-                  value="warm"
-                  autoComplete="off" // to prvent autofill warning in console
-                />
-                <label className="modal__label_radio" htmlFor="warm">
-                  Warm
-                </label>
-              </div>
-
-              <div>
-                <input
-                  className="modal__radio-buttons"
-                  type="radio"
-                  id="cold"
-                  name="weatherType"
-                  value="cold"
-                  autoComplete="off" // to prvent autofill warning in console
-                />
-                <label className="modal__label_radio" htmlFor="cold">
-                  Cold
-                </label>
-              </div>
-            </fieldset>
-          </AddItemModal>
 
           <ItemModal
             activeModal={activeModal}

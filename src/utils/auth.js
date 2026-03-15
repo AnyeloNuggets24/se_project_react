@@ -1,12 +1,4 @@
-import { baseUrl } from "./api";
-
-const handleResponse = async (res) => {
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    return Promise.reject(data.message || `Error: ${res.status}`);
-  }
-  return data;
-};
+import { baseUrl, handleResponse } from "./api";
 
 export const signup = ({ name, avatar, email, password }) => {
   return fetch(`${baseUrl}/signup`, {

@@ -12,8 +12,7 @@ const AddItemModal = ({ isOpen, onAddItem, onCloseModal }) => {
 
   function handleSubmit(evt) {
     evt.preventDefault();
-    onAddItem(values);
-    resetForm();
+    onAddItem(values, resetForm);
   }
 
   return (

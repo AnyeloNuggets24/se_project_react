@@ -1,5 +1,3 @@
-// import sunny from "../../assets/sunny.png";
-// import cloudy from "../../assets/cloudy.png";
 import { useContext } from "react";
 import { weatherOptions, defaultWeatherOption } from "../../utils/constants";
 import CurrentTemperatureUnitContext from "../../contexts/CurrentTemperatureUnit";
@@ -7,14 +5,6 @@ import "./Weather.css";
 
 function WeatherCard({ weatherData }) {
   const { currentTemperatureUnit } = useContext(CurrentTemperatureUnitContext);
-
-  // const filterOptions = weatherOptions.filter((option) => {
-  //   return (
-  //     option.day === weatherData.isDayTime &&
-  //     option.condition !== weatherData.condition &&
-  //     option.condition.toLowerCase() !== weatherData.condition.toLowerCase()
-  //   );
-  // });
 
   const filterOptions = weatherOptions.filter((option) => {
     return (
