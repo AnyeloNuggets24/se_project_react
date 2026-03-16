@@ -107,7 +107,7 @@ function App() {
           prevItems.filter((item) => item._id !== _id),
         );
 
-        setActiveModal("");
+        closeModalActive("");
       })
       .catch(console.error);
   };
@@ -159,7 +159,7 @@ function App() {
     localStorage.removeItem("jwt");
     setIsLoggedIn(false);
     setCurrentUser(null);
-    setActiveModal("");
+    closeModalActive();
   };
 
   const handleRegister = ({ name, avatar, email, password }) => {
@@ -184,10 +184,13 @@ function App() {
       });
   }, []);
 
-  const handleEditProfile = ({ name, avatar }) => {
+  const handleEditProfile = ({ name, avatar }, resetForm) => {
     updateProfile({ name, avatar })
       .then((updatedUser) => {
         setCurrentUser(updatedUser);
+        if (typeof resetForm === "function") {
+          resetForm();
+        }
         closeModalActive();
       })
       .catch(console.error);
@@ -257,8 +260,7 @@ function App() {
             isOpen={activeModal === "addGarment"}
             onCloseModal={closeModalActive}
             onAddItem={onAddItem}
-         />
-
+          />
 
           <ItemModal
             activeModal={activeModal}

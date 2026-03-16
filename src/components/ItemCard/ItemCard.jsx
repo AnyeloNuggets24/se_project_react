@@ -30,13 +30,15 @@ function ItemCard({ item, onCardClick, onCardLike }) {
           e.currentTarget.src = fallbackImage;
         }}
       />
-      {currentUser && <button
-        type="button"
-        className={`card__like-button ${isLiked ? "card__like-button_liked" : ""}`}
-        onClick={handleLike}
-        aria-label={isLiked ? "Unlike item" : "Like item"}
-        title={isLiked ? "Unlike" : "Like"}
-      />}
+      {currentUser && (
+        <button
+          type="button"
+          className={`card__like-button ${isLiked ? "card__like-button_liked" : ""}`}
+          onClick={handleLike}
+          aria-label={isLiked ? "Unlike item" : "Like item"}
+          title={isLiked ? "Unlike" : "Like"}
+        />
+      )}
     </li>
   );
 }

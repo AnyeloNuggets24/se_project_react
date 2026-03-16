@@ -33,23 +33,24 @@
 }
 
 .card__like-button {
+  width: 20px;
+  height: 20px;
   position: absolute;
   top: 18px;
-  right: 18px;
+  right: 114px;
   border: none;
-  background: none;
+  background: transparent url("../../assets/unlike.svg") center no-repeat;
   padding: 0;
   color: #00000099;
-  cursor: pointer;
   line-height: 1;
   font-size: 22px;
-  left: 143px;
 }
 
-.card__like-button::before {
-  content: "\2665";
+.card__like-button:hover {
+  cursor: pointer;
+  opacity: 0.5;
 }
 
 .card__like-button_liked {
-  color: #000000;
+  background: transparent url("../../assets/like.svg") center no-repeat;
 }

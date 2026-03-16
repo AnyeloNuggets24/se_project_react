@@ -29,10 +29,9 @@ const RegisterModal = ({ isOpen, onClose, onRegister, onLogInClick }) => {
       onSubmit={handleSubmit}
       isSubmitEnabled={isSubmitEnabled}
     >
-      <label htmlFor="register-email" className="modal__label">
+      <label className="modal__label">
         Email*
         <input
-          id="register-email"
           className="modal__input modal__input_signup"
           type="email"
           placeholder="Email"
@@ -43,10 +42,9 @@ const RegisterModal = ({ isOpen, onClose, onRegister, onLogInClick }) => {
         />
       </label>
 
-      <label htmlFor="register-password" className="modal__label">
+      <label className="modal__label">
         Password*
         <input
-          id="register-password"
           className="modal__input modal__input_signup"
           type="password"
           placeholder="Password"
@@ -57,10 +55,9 @@ const RegisterModal = ({ isOpen, onClose, onRegister, onLogInClick }) => {
         />
       </label>
 
-      <label htmlFor="register-name" className="modal__label">
+      <label className="modal__label">
         Name*
         <input
-          id="register-name"
           className="modal__input modal__input_signup"
           type="text"
           placeholder="Name"
@@ -71,10 +68,9 @@ const RegisterModal = ({ isOpen, onClose, onRegister, onLogInClick }) => {
         />
       </label>
 
-      <label htmlFor="register-avatar" className="modal__label">
+      <label className="modal__label">
         Avatar URL*
         <input
-          id="register-avatar"
           className="modal__input modal__input_signup"
           type="url"
           placeholder="Avatar URL"

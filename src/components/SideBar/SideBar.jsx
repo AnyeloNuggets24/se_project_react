@@ -15,7 +15,7 @@ export default function SideBar({ editProfileClick, handleSignout }) {
         </div>
 
         <button className="sidebar__edit-button" onClick={editProfileClick}>
-          Change profile
+          Change Profile
         </button>
         <button className="sidebar__signout-button" onClick={handleSignout}>
           Log Out

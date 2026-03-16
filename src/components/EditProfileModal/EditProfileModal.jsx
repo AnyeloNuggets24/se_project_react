@@ -25,8 +25,7 @@ const EditProfileModal = ({ isOpen, onEditProfile, onCloseModal }) => {
 
   function handleSubmit(evt) {
     evt.preventDefault();
-    onEditProfile(values);
-    resetForm();
+    onEditProfile(values, resetForm);
   }
 
   return (
@@ -38,12 +37,11 @@ const EditProfileModal = ({ isOpen, onEditProfile, onCloseModal }) => {
       onSubmit={handleSubmit}
       isSubmitEnabled={isSubmitEnabled}
     >
-      <label htmlFor="name" className="modal__label">
+      <label className="modal__label">
         Name{" "}
         <input
           type="text"
           className="modal__input"
-          id="name"
           name="name"
           value={values.name}
           onChange={handleChange}
@@ -53,12 +51,11 @@ const EditProfileModal = ({ isOpen, onEditProfile, onCloseModal }) => {
         />
       </label>
 
-      <label htmlFor="avatar" className="modal__label">
+      <label className="modal__label">
         Avatar{" "}
         <input
           type="url"
           className="modal__input"
-          id="avatar"
           name="avatar"
           value={values.avatar}
           onChange={handleChange}

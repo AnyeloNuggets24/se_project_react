@@ -32,10 +32,9 @@ const LoginModal = ({ isOpen, onClose, onLogin, onSignUpClick }) => {
       onSubmit={handleSubmit}
       isSubmitEnabled={isSubmitEnabled}
     >
-      <label htmlFor="login-email" className="modal__label">
+      <label className="modal__label">
         Email*
         <input
-          id="login-email"
           className="modal__input modal__input_signup modal__input_login"
           type="email"
           placeholder="Email"
@@ -48,10 +47,9 @@ const LoginModal = ({ isOpen, onClose, onLogin, onSignUpClick }) => {
           autoComplete="off"
         />
       </label>
-      <label htmlFor="login-password" className="modal__label">
+      <label className="modal__label">
         Password*
         <input
-          id="login-password"
           className="modal__input modal__input_signup modal__input_login"
           type="password"
           placeholder="Password"

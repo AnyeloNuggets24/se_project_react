@@ -23,12 +23,11 @@ const AddItemModal = ({ isOpen, onAddItem, onCloseModal }) => {
       isOpen={isOpen}
       onSubmit={handleSubmit}
     >
-      <label htmlFor="name" className="modal__label">
+      <label className="modal__label">
         Name{" "}
         <input
           type="text"
           className="modal__input"
-          id="name"
           name="name"
           value={values.name}
           onChange={handleChange}
@@ -38,12 +37,11 @@ const AddItemModal = ({ isOpen, onAddItem, onCloseModal }) => {
         />
       </label>
 
-      <label htmlFor="imageUrl" className="modal__label">
+      <label className="modal__label">
         Image{" "}
         <input
           type="url"
           className="modal__input"
-          id="imageUrl"
           name="imageUrl"
           value={values.imageUrl}
           onChange={handleChange}
