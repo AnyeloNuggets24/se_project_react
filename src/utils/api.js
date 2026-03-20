@@ -9,7 +9,9 @@
 // The original file accidentally contained backend setup which belongs in the
 // Express project; remove that code here to avoid bundling it with the client.
 
-export const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:3001";
+export const baseUrl = import.meta.env.PROD
+  ? "https://api.wtwrac.mooo.com"
+  : "http://localhost:3001";
 
 const getAuthHeaders = () => {
   const token = localStorage.getItem("jwt");

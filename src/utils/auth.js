@@ -1,4 +1,8 @@
-import { baseUrl, handleResponse } from "./api";
+import { handleResponse } from "./api";
+
+const baseUrl = import.meta.env.PROD
+  ? "https://api.wtwrac.mooo.com"
+  : "http://localhost:3001";
 
 export const signup = ({ name, avatar, email, password }) => {
   return fetch(`${baseUrl}/signup`, {

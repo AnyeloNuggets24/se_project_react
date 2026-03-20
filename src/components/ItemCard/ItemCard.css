@@ -37,7 +37,7 @@
   height: 20px;
   position: absolute;
   top: 18px;
-  right: 114px;
+  margin-left: 114px;
   border: none;
   background: transparent url("../../assets/unlike.svg") center no-repeat;
   padding: 0;
