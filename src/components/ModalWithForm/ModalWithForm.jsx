@@ -9,6 +9,7 @@ function ModalWithForm({
   onSubmit,
   secondaryButtonText,
   onSecondaryClick,
+  isSubmitEnabled,
 }) {
   return (
     <div className={`modal ${isOpen ? "modal_opened" : ""}`}>
@@ -23,7 +24,13 @@ function ModalWithForm({
         <form className="modal__form" onSubmit={onSubmit}>
           {children}
           <div className="modal__actions">
-            <button type="submit" className="modal__submit">
+            <button
+              type="submit"
+              className={`modal__submit ${
+                isSubmitEnabled ? "modal__submit_active" : ""
+              }`}
+              disabled={!isSubmitEnabled}
+            >
               {buttonText}
             </button>
 

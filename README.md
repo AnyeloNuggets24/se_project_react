@@ -73,7 +73,7 @@ Check out the live app here: [WTWR Live Demo](https://github.com/AnyeloNuggets24
 
 ## Project Pitch Video
 
-Check out [this video](https://drive.google.com/file/d/1oG7YQ2CpdkZa6elf03v9t5FbiTGfPD4s/view?usp=drive_link), where I describe my
+Check out [https://drive.google.com/file/d/1oe7UQOY11rpvdq6IZ4YrdHes4FxuBa0L/view?usp=drive_link], where I describe my
 project and some challenges I faced while building it.
 ```
 
